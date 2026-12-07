@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastrea GPS · Consola</title>
+<style>
+  :root { --bg: #0b1020; --panel: #121a2e; --line: #23304d; --ink: #e6ebf5; --mute: #8a97b2; --brand: #22d3a6; --warn: #f5b84a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+  .logo { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: #04221b; font-weight: 800; }
+  header b { font-size: 17px; letter-spacing: -0.01em; }
+  header span { color: var(--mute); }
+  .cuenta { margin-left: auto; color: var(--mute); font-size: 13px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px; display: grid; gap: 20px; }
+  .aviso { border: 1px dashed var(--warn); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } main { padding: 16px; } }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+  .campo { display: flex; align-items: center; gap: 8px; background: #0a0f1d; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; }
+  .campo code { flex: 1; overflow-wrap: anywhere; }
+  button { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { border-color: var(--brand); color: var(--brand); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid #1a2440; font-variant-numeric: tabular-nums; }
+  .pt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); margin-right: 6px; }
+  .off { background: var(--mute); }
+  .estado { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .estado p { margin: 0; color: var(--mute); font-size: 13px; }
+  pre { margin: 8px 0 0; background: #0a0f1d; border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12.5px; color: #b9c6e3; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">R</div><b>Rastrea</b><span>GPS y telemetría para flotas</span>
+  <div class="cuenta">Cuenta: <b style="font-size:13px">Cántaro · Agua purificada</b></div>
+</header>
+<main>
+  <div class="aviso">Servicio simulado para el taller CompañIA. Rastrea, sus equipos y sus datos son ficticios.</div>
+
+  <div class="grid">
+    <section>
+      <h2>Credenciales de API</h2>
+      <div class="campo"><code id="base"></code><button data-copiar="base">Copiar</button></div>
+      <div class="campo"><code id="llave">{{API_KEY}}</code><button data-copiar="llave">Copiar</button></div>
+      <p style="margin:0;color:var(--mute);font-size:13px">Envía la llave en el encabezado <code>X-Api-Key</code>.</p>
+    </section>
+    <section>
+      <h2>Endpoints</h2>
+      <ul style="margin:0;padding-left:18px">
+        <li><code>GET /v1/devices</code> — equipos instalados</li>
+        <li><code>GET /v1/positions/latest</code> — última posición de cada equipo</li>
+      </ul>
+      <pre id="ejemplo"></pre>
+    </section>
+  </div>
+
+  <section>
+    <div class="estado">
+      <h2 style="margin:0">Equipos de la cuenta</h2>
+      <p><span id="txt">Esperando la primera conexión del cliente…</span> <button id="reiniciar">Reiniciar simulación</button></p>
+    </div>
+    <table>
+      <thead><tr><th>Equipo</th><th>Unidad</th><th>Latitud</th><th>Longitud</th><th>Velocidad</th><th>Rumbo</th><th>Motor</th><th>Último reporte</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+  const base = location.origin + "/v1"
+  document.getElementById("base").textContent = base
+  document.getElementById("ejemplo").textContent =
+    `curl ${base}/positions/latest \\\n  -H "X-Api-Key: ${document.getElementById("llave").textContent}"`
+  document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copiar).textContent); b.textContent = "Copiado"; setTimeout(() => (b.textContent = "Copiar"), 1200) } catch {}
+  }))
+  document.getElementById("reiniciar").addEventListener("click", () => fetch("/consola/reiniciar", { method: "POST" }).then(pintar))
+
+  async function pintar() {
+    try {
+      const r = await (await fetch("/consola/estado")).json()
+      document.getElementById("txt").textContent = r.activo
+        ? `Transmitiendo · simulación acelerada ×${r.aceleracion}`
+        : "Esperando la primera conexión del cliente…"
+      document.getElementById("filas").innerHTML = r.data.map((p) => `<tr>
+        <td class="mono"><span class="pt ${p.ignition ? "" : "off"}"></span>${p.device_id}</td><td>${p.label}</td>
+        <td>${p.lat.toFixed(5)}</td><td>${p.lng.toFixed(5)}</td><td>${p.speed_kmh.toFixed(0)} km/h</td>
+        <td>${p.heading}°</td><td>${p.ignition ? "Encendido" : "Apagado"}</td>
+        <td class="mono">${new Date(p.recorded_at).toLocaleTimeString("es-MX")}</td></tr>`).join("")
+        || `<tr><td colspan="8" style="color:var(--mute)">8 equipos instalados. Empiezan a reportar cuando el cliente se conecta con su llave.</td></tr>`
+    } catch {}
+  }
+  pintar(); setInterval(pintar, 2000)
+</script>
+</body>
+</html>
