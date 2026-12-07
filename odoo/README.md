@@ -1,7 +1,7 @@
 # Odoo local · Cántaro
 
 Odoo 19 Community en Docker con **Contactos, Ventas y Flota** y los mismos datos de la app a la medida
-(`../demo-flota`), para comparar los dos caminos en la sesión 3.
+(`../app`), para comparar los dos caminos en la sesión 3.
 
 ```bash
 docker compose up -d        # http://localhost:8069 · base «cantaro»
@@ -27,5 +27,5 @@ Para agregarlo en Odoo haría falta una app de terceros o un módulo propio.
 docker compose down -v && docker compose up -d db
 docker compose run --rm odoo odoo -d cantaro -i base,contacts,sale_management,fleet --without-demo=all --load-language=es_MX --stop-after-init
 docker compose up -d odoo
-python3 cargar_datos.py     # lee Supabase con ../demo-flota/.env.local
+python3 cargar_datos.py     # lee Supabase con ../app/.env.local
 ```

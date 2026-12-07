@@ -2,7 +2,7 @@
 
     python3 cargar_datos.py
 
-Lee Supabase con la llave de ../demo-flota/.env.local y escribe en Odoo por XML-RPC (base «cantaro»).
+Lee Supabase con la llave de ../app/.env.local y escribe en Odoo por XML-RPC (base «cantaro»).
 Corre una sola vez sobre una base recién creada; si ya hay datos, se detiene.
 """
 
@@ -18,7 +18,7 @@ DIAS_DE_PEDIDOS = 14
 
 env = dict(
     linea.split("=", 1)
-    for linea in pathlib.Path(__file__).parent.joinpath("../demo-flota/.env.local").read_text().splitlines()
+    for linea in pathlib.Path(__file__).parent.joinpath("../app/.env.local").read_text().splitlines()
     if "=" in linea and not linea.startswith("#")
 )
 

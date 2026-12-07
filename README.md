@@ -49,8 +49,6 @@ pnpm demo                    # GPS simulado (:4100) + app (:3000)
 - App: <http://localhost:3000>
 - Consola del GPS: <http://localhost:4100> (de ahí se copia la llave de API)
 
-> `.env.example` está en `.gitignore` por el patrón `.env*`. Si no lo encuentras, crea `.env.local` con esas tres variables.
-
 Para cargar el esquema y los datos en Supabase: aplica `app/supabase/migrations/` y luego `app/supabase/seed.sql`
 (se regenera con `pnpm seed`).
 
@@ -83,7 +81,7 @@ Usuario local de prueba: `admin` / `admin` (solo para esta instalación local).
 Odoo Flota no trae mapa en vivo ni geocercas: eso es lo que la app a la medida sí construye. En Odoo haría falta
 una app de terceros o un módulo propio.
 
-Para recrearlo desde cero y cargar los datos (`cargar_datos.py` lee Supabase con la llave de `.env.local`):
+Para recrearlo desde cero y cargar los datos (`cargar_datos.py` lee Supabase con la llave de `app/.env.local`):
 
 ```bash
 docker compose down -v && docker compose up -d db
@@ -91,9 +89,6 @@ docker compose run --rm odoo odoo -d cantaro -i base,contacts,sale_management,fl
 docker compose up -d odoo
 python3 cargar_datos.py
 ```
-
-> `cargar_datos.py` busca el `.env.local` en `../demo-flota/`, pero en este repo la carpeta se llama `app/`.
-> Ajusta esa ruta en el script o copia el archivo.
 
 ## Notas
 
