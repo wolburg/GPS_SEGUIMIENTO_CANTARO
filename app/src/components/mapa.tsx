@@ -76,6 +76,7 @@ export function Mapa({ unidades, geocercas, seleccionada, onSeleccionar }: Props
       mapa.current = null
       listo.current = false
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- pintar solo lee refs; el mapa se crea una sola vez
   }, [])
 
   function crearMarcador(u: Unidad & { lat: number; lng: number }): Animado {
@@ -143,6 +144,7 @@ export function Mapa({ unidades, geocercas, seleccionada, onSeleccionar }: Props
   useEffect(() => {
     pendientes.current = { unidades, geocercas }
     pintar(unidades, geocercas)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pintar solo lee refs
   }, [unidades, geocercas])
 
   useEffect(() => {

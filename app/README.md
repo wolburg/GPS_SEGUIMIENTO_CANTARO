@@ -21,7 +21,7 @@ Rastrea GPS (simulado, :4100)  →  /api/gps/sincronizar  →  Supabase (cnt_pos
                                   integración esté conectada
 ```
 
-- **Supabase:** proyecto compartido `demos` (`ingkilekatnvruiemgmd`), tablas con prefijo `cnt_`. Esquema en
+- **Supabase:** proyecto «Gps» (`nvimndalqdoaklsngozo`), tablas con prefijo `cnt_`. Esquema en
   `supabase/migrations/`, datos en `supabase/seed.sql` (lo genera `scripts/generar-seed.mjs` con semilla fija).
   RLS activo sin políticas: solo el servidor lee y escribe, con `SUPABASE_SECRET_KEY` de `.env.local`.
 - **Rastrea GPS** (`gps-simulador/`): proveedor ficticio con API como la de uno real (`/v1/devices`,
@@ -60,7 +60,7 @@ Rastrea GPS (simulado, :4100)  →  /api/gps/sincronizar  →  Supabase (cnt_pos
 ## Reiniciar
 
 ```bash
-pnpm seed && supabase db query --linked --project-ref ingkilekatnvruiemgmd -f supabase/seed.sql
+pnpm seed && supabase db query --linked --project-ref nvimndalqdoaklsngozo -f supabase/seed.sql
 ```
 
 Deja la integración desconectada y borra las posiciones. En la consola de Rastrea, «Reiniciar simulación»

@@ -1,5 +1,5 @@
 // Escribe supabase/seed.sql con datos ficticios de Cántaro (semilla fija: siempre los mismos datos).
-//   node scripts/generar-seed.mjs && supabase db query --linked --project-ref ingkilekatnvruiemgmd -f supabase/seed.sql
+//   node scripts/generar-seed.mjs && supabase db query --linked --project-ref nvimndalqdoaklsngozo -f supabase/seed.sql
 import { writeFile } from "node:fs/promises"
 import { DISPOSITIVOS, PLANTA } from "../gps-simulador/dispositivos.mjs"
 
